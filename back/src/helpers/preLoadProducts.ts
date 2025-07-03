@@ -13,66 +13,199 @@ interface IProduct {
 
 const productsToPreLoad: IProduct[] = [
   {
-    name: "iPhone 11",
-    price: 699,
+    name: "1954 Les Paul Goldtop Reissue - Double Gold",
+    price: 4699.0,
     description:
-      "Experience power and elegance with the iPhone 11: capture stunning moments with its dual-camera system, enjoy exceptional performance, and immerse yourself in a brilliant Liquid Retina display. Discover a world of possibilities in the palm of your hand!",
+      "Cuerpo sólido de caoba con tapa de arce, pastillas P-90 y perfil de mástil '54 Rounded C.",
     image:
-      "https://www.apple.com/v/iphone-11/a/images/meta/og__f2j3dwkzna2u.png",
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/GibsonGT.png?updatedAt=1751488041374",
     categoryId: 1,
-    stock: 10,
+    stock: 0,
   },
   {
-    name: "MacBook Air",
+    name: "1958 Korina Flying V Reissue (Black Pickguard) - Natural",
+    price: 9999.0,
+    description:
+      "Construida en korina con pastillas Custombucker y mástil en perfil '58 Rounded Medium C.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/58KFVVOGH1_front.png?updatedAt=1751487903945",
+    categoryId: 1,
+    stock: 0,
+  },
+  {
+    name: "1963 Firebird V - Vintage Sunburst",
+    price: 6499.0,
+    description:
+      "Neck-through de caoba, mini-humbuckers Firebird y clavijas banjo-style.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/FB5VOVSNM1_front.png?updatedAt=1751488041605",
+    categoryId: 1,
+    stock: 0,
+  },
+  {
+    name: "1964 SG Standard With Maestro Vibrola Cherry Red Ultra Light Aged - Cherry Red",
+    price: 5199.0,
+    description:
+      "Cuerpo de caoba liviana, pastillas Custombucker Alnico III y sistema Vibrola.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/Sg%2061.png?updatedAt=1751488041571",
+    categoryId: 1,
+    stock: 0,
+  },
+  {
+    name: "Blues Junior® IV 30th Anniversary",
+    price: 2500,
+    description:
+      "Amplificador a válvulas de 15W con altavoz Celestion A-Type y reverberación mejorada.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/2231500030_fen_amp_frt_1_nr.png?updatedAt=1751488502690",
+    categoryId: 1,
+    stock: 0,
+  },
+  {
+    name: "Blues Junior® Lacquered Tweed",
+    price: 1500,
+    description:
+      "15W a válvulas, estética tweed, EQ de 3 bandas, reverb y altavoz Jensen C12N.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/0213205700_amp_frt_001_nr.png?updatedAt=1751488502781",
+    categoryId: 1,
+    stock: 0,
+  },
+  {
+    name: "Hot Rod Deluxe™ IV",
+    price: 4000,
+    description:
+      "Amplificador de 40W con 3 canales, loop de efectos, y altavoz Celestion A-Type.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/2231200000_amp_frt_001_nr.png?updatedAt=1751488502646",
+    categoryId: 1,
+    stock: 0,
+  },
+  {
+    name: "Fender Vibro Champ Custom",
+    price: 5000,
+    description:
+      "5W a válvulas con circuito de vibrato y altavoz de 10”, ideal para estudio.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/Fender%20%2068%20vibro%20champ%20custmo.png?updatedAt=1751488078866",
+    categoryId: 1,
+    stock: 0,
+  },
+  {
+    name: "Fender 68 Custom Twin Reverb",
+    price: 6250,
+    description:
+      "85W a válvulas, doble canal con reverb y vibrato, y dos altavoces Celestion.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/fender%2068%20Custom%20Twin%20Reverb.png?updatedAt=1751488042737",
+    categoryId: 1,
+    stock: 0,
+  },
+  {
+    name: "Thunderbird Bass - Tobacco Burst",
+    price: 5400,
+    description:
+      "Cuerpo y mástil de caoba con construcción neck-through y humbuckers Thunderbird.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/__static.gibson.com_product-images_USA_USAKUC232_Tobacco_Burst_BAT400TBCH1_1.jpg?updatedAt=1751488491785",
+    categoryId: 1,
+    stock: 0,
+  },
+  {
+    name: "Non-Reverse Thunderbird - Ebony",
+    price: 2000,
+    description:
+      "Diseño sólido en caoba con perfil Slim Taper y dos humbuckers cerámicos.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/BANT00EBCH1_front.png?updatedAt=1751488494501",
+    categoryId: 1,
+    stock: 0,
+  },
+  {
+    name: "Gene Simmons G2 Thunderbird - Ebony",
+    price: 1590,
+    description:
+      "Modelo signature con cuerpo de caoba, herrajes negros y pickups T-Bird.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/__static.gibson.com_product-images_USA_USAKRR84_Ebony_BAT4GSM00EBBC1_front.jpg?updatedAt=1751488491977",
+    categoryId: 1,
+    stock: 0,
+  },
+  {
+    name: "Les Paul Junior Tribute DC Bass - Worn Ebony",
     price: 999,
     description:
-      "Embrace efficiency and sophistication with the MacBook Air: lightweight design meets powerful performance, stunning Retina display brings your work to life, and all-day battery life keeps you productive wherever you go. Elevate your computing experience with the MacBook Air.",
+      "Escala corta de 30”, cuerpo de caoba y humbucker de alta salida en el puente.",
     image:
-      "https://www.apple.com/v/macbook-air/a/images/meta/og__d5k62k8b4qka.png",
-    categoryId: 2,
-    stock: 10,
-  },
-  {
-    name: "iPad Pro",
-    price: 799,
-    description:
-      "Unleash your creativity and productivity with the iPad Pro: powerful performance, stunning Liquid Retina display, and all-day battery life make the iPad Pro the perfect tool for work and play. Transform your ideas into reality with the iPad Pro.",
-    image:
-      "https://www.apple.com/v/ipad-pro/a/images/meta/og__d8m6x7smkntm.png",
-    categoryId: 3,
-    stock: 10,
-  },
-  {
-    name: "Apple Watch Series 6",
-    price: 399,
-    description:
-      "Stay connected and healthy with the Apple Watch Series 6: track your workouts, monitor your health, and stay in touch with the people and information you care about most. Experience the future of health and wellness with the Apple Watch Series 6.",
-    image:
-      "https://www.apple.com/v/apple-watch-series-6/a/images/meta/og__c1zv8c8n7q06.png",
-    categoryId: 4,
-    stock: 10,
-  },
-  {
-    name: "AirPods Pro",
-    price: 249,
-    description:
-      "Immerse yourself in sound with the AirPods Pro: active noise cancellation, transparency mode, and customizable fit make the AirPods Pro the perfect companion for music, calls, and everything in between. Elevate your audio experience with the AirPods Pro.",
-    image:
-      "https://www.apple.com/v/airpods-pro/a/images/meta/og__c1zv8c8n7q06.png",
-    categoryId: 5,
-    stock: 10,
-  },
-  {
-    name: "HomePod mini",
-    price: 99,
-    description:
-      "Elevate your home audio experience with the HomePod mini: immersive sound, intelligent assistant, and smart home hub make the HomePod mini the perfect addition to your home. Enjoy a world of music, news, and more with the HomePod mini.",
-    image:
-      "https://www.apple.com/v/homepod-mini/a/images/meta/og__d5k62k8b4qka.png",
-    categoryId: 6,
-    stock: 10,
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/__static.gibson.com_product-images_USA_USACYC512_Worn_Ebony_BAJDT00WECH1_1.jpg?updatedAt=1751488492111",
+    categoryId: 1,
+    stock: 0,
   },
 ];
+
+// const productsToPreLoad: IProduct[] = [
+//   {
+//     name: "iPhone 11",
+//     price: 699,
+//     description:
+//       "Experience power and elegance with the iPhone 11: capture stunning moments with its dual-camera system, enjoy exceptional performance, and immerse yourself in a brilliant Liquid Retina display. Discover a world of possibilities in the palm of your hand!",
+//     image:
+//       "https://www.apple.com/v/iphone-11/a/images/meta/og__f2j3dwkzna2u.png",
+//     categoryId: 1,
+//     stock: 10,
+//   },
+//   {
+//     name: "MacBook Air",
+//     price: 999,
+//     description:
+//       "Embrace efficiency and sophistication with the MacBook Air: lightweight design meets powerful performance, stunning Retina display brings your work to life, and all-day battery life keeps you productive wherever you go. Elevate your computing experience with the MacBook Air.",
+//     image:
+//       "https://www.apple.com/v/macbook-air/a/images/meta/og__d5k62k8b4qka.png",
+//     categoryId: 2,
+//     stock: 10,
+//   },
+//   {
+//     name: "iPad Pro",
+//     price: 799,
+//     description:
+//       "Unleash your creativity and productivity with the iPad Pro: powerful performance, stunning Liquid Retina display, and all-day battery life make the iPad Pro the perfect tool for work and play. Transform your ideas into reality with the iPad Pro.",
+//     image:
+//       "https://www.apple.com/v/ipad-pro/a/images/meta/og__d8m6x7smkntm.png",
+//     categoryId: 3,
+//     stock: 10,
+//   },
+//   {
+//     name: "Apple Watch Series 6",
+//     price: 399,
+//     description:
+//       "Stay connected and healthy with the Apple Watch Series 6: track your workouts, monitor your health, and stay in touch with the people and information you care about most. Experience the future of health and wellness with the Apple Watch Series 6.",
+//     image:
+//       "https://www.apple.com/v/apple-watch-series-6/a/images/meta/og__c1zv8c8n7q06.png",
+//     categoryId: 4,
+//     stock: 10,
+//   },
+//   {
+//     name: "AirPods Pro",
+//     price: 249,
+//     description:
+//       "Immerse yourself in sound with the AirPods Pro: active noise cancellation, transparency mode, and customizable fit make the AirPods Pro the perfect companion for music, calls, and everything in between. Elevate your audio experience with the AirPods Pro.",
+//     image:
+//       "https://www.apple.com/v/airpods-pro/a/images/meta/og__c1zv8c8n7q06.png",
+//     categoryId: 5,
+//     stock: 10,
+//   },
+//   {
+//     name: "HomePod mini",
+//     price: 99,
+//     description:
+//       "Elevate your home audio experience with the HomePod mini: immersive sound, intelligent assistant, and smart home hub make the HomePod mini the perfect addition to your home. Enjoy a world of music, news, and more with the HomePod mini.",
+//     image:
+//       "https://www.apple.com/v/homepod-mini/a/images/meta/og__d5k62k8b4qka.png",
+//     categoryId: 6,
+//     stock: 10,
+//   },
+// ];
 
 export const preLoadProducts = async () => {
   const products = await ProductRepository.find();
