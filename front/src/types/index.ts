@@ -1,7 +1,7 @@
-interface ICategory {
+export default interface ICategory {
   id: number;
   name: string;
-  products: IProduct[];
+  // products?: IProduct[];
 }
 
 interface IOrder {
@@ -9,10 +9,10 @@ interface IOrder {
   status: string;
   date: Date;
   user: IUser;
-  products: IProduct[];
+  // products: IProduct[];
 }
 
-interface IProduct {
+export interface IProduct {
   id: number;
   name: string;
   description: string;
@@ -20,7 +20,7 @@ interface IProduct {
   stock: number;
   image: string;
   categoryId: number;
-  // category: ICategory;
+  category: ICategory;
 }
 
 enum eRole {
@@ -36,21 +36,23 @@ interface IUser {
   role: eRole;
   orders: IOrder[];
 }
+export type Params = { slug: string[] };
+// type SearchParams = { [key: string]: string | string[] | undefined };
 
 //TODO: LLEVAR AL SERVICIO DE FETCH CUANDO LO IMPLEMENTEMOS
-interface CreateOrderDto {
+export default interface CreateOrderDto {
   //POST
   userId: number;
   products: number[];
 }
 
-interface LoginUserDto {
+export default interface LoginUserDto {
   //POST
   email: string;
   password: string;
 }
 
-interface RegisterUserDto {
+export default interface RegisterUserDto {
   //POST
   name: string;
   email: string;

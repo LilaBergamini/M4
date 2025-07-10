@@ -2,7 +2,19 @@ import { AppDataSource } from "../config/dataSource";
 import { Product } from "../entities/Product";
 import { ProductRepository } from "../repositories/product.repository";
 
+export const preLoadProducts = async () => {
+  const products = await ProductRepository.find();
+  if (!products.length)
+    await AppDataSource.createQueryBuilder()
+      .insert()
+      .into(Product)
+      .values(products)
+      .execute();
+  console.log("Products preloaded");
+};
+
 interface IProduct {
+  id: number;
   name: string;
   price: number;
   description: string;
@@ -11,8 +23,9 @@ interface IProduct {
   stock: number;
 }
 
-const productsToPreLoad: IProduct[] = [
+export const products: IProduct[] = [
   {
+    id: 1,
     name: "1954 Les Paul Goldtop Reissue - Double Gold",
     price: 4699.0,
     description:
@@ -23,6 +36,7 @@ const productsToPreLoad: IProduct[] = [
     stock: 0,
   },
   {
+    id: 2,
     name: "1958 Korina Flying V Reissue (Black Pickguard) - Natural",
     price: 9999.0,
     description:
@@ -33,6 +47,7 @@ const productsToPreLoad: IProduct[] = [
     stock: 0,
   },
   {
+    id: 3,
     name: "1963 Firebird V - Vintage Sunburst",
     price: 6499.0,
     description:
@@ -43,6 +58,7 @@ const productsToPreLoad: IProduct[] = [
     stock: 0,
   },
   {
+    id: 4,
     name: "1964 SG Standard With Maestro Vibrola Cherry Red Ultra Light Aged - Cherry Red",
     price: 5199.0,
     description:
@@ -53,6 +69,7 @@ const productsToPreLoad: IProduct[] = [
     stock: 0,
   },
   {
+    id: 5,
     name: "Blues Junior® IV 30th Anniversary",
     price: 2500,
     description:
@@ -63,6 +80,7 @@ const productsToPreLoad: IProduct[] = [
     stock: 0,
   },
   {
+    id: 6,
     name: "Blues Junior® Lacquered Tweed",
     price: 1500,
     description:
@@ -73,6 +91,7 @@ const productsToPreLoad: IProduct[] = [
     stock: 0,
   },
   {
+    id: 7,
     name: "Hot Rod Deluxe™ IV",
     price: 4000,
     description:
@@ -83,6 +102,7 @@ const productsToPreLoad: IProduct[] = [
     stock: 0,
   },
   {
+    id: 8,
     name: "Fender Vibro Champ Custom",
     price: 5000,
     description:
@@ -93,6 +113,7 @@ const productsToPreLoad: IProduct[] = [
     stock: 0,
   },
   {
+    id: 9,
     name: "Fender 68 Custom Twin Reverb",
     price: 6250,
     description:
@@ -102,45 +123,50 @@ const productsToPreLoad: IProduct[] = [
     categoryId: 1,
     stock: 0,
   },
+
   {
-    name: "Thunderbird Bass - Tobacco Burst",
-    price: 5400,
+    id: 11,
+    name: "Ibanez BTB1936 NTL",
+    price: 6250,
     description:
-      "Cuerpo y mástil de caoba con construcción neck-through y humbuckers Thunderbird.",
+      "Bajo eléctrico de 6 cuerdas con cuerpo de fresno con tapa de arce rizado, mástil de cinco piezas de arce/panga panga y electrónica premium Aguilar. Ideal para bajistas profesionales que buscan rango extendido y versatilidad tonal.",
     image:
-      "https://ik.imagekit.io/rollaivanh/Instrumentos/__static.gibson.com_product-images_USA_USAKUC232_Tobacco_Burst_BAT400TBCH1_1.jpg?updatedAt=1751488491785",
-    categoryId: 1,
-    stock: 0,
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/TBCL4SNAGH1_2_Front.webp",
+    categoryId: 3,
+    stock: 3,
   },
   {
-    name: "Non-Reverse Thunderbird - Ebony",
-    price: 2000,
+    id: 12,
+    name: "Ibanez BTB845 NTL",
+    price: 5450,
     description:
-      "Diseño sólido en caoba con perfil Slim Taper y dos humbuckers cerámicos.",
+      "Bajo eléctrico de 5 cuerdas con cuerpo de okoume y tapa de nogal, mástil de arce y nogal de cinco piezas, diapasón de jatoba, y pastillas Bartolini. Sonido cálido y definido, ideal para estilos modernos y técnicos.",
     image:
-      "https://ik.imagekit.io/rollaivanh/Instrumentos/BANT00EBCH1_front.png?updatedAt=1751488494501",
-    categoryId: 1,
-    stock: 0,
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/TBKB5SNABH1_2_Front.webp",
+    categoryId: 3,
+    stock: 4,
   },
   {
-    name: "Gene Simmons G2 Thunderbird - Ebony",
-    price: 1590,
+    id: 13,
+    name: "Gibson SJ-200 Heritage Cherry Sunburst",
+    price: 8690,
     description:
-      "Modelo signature con cuerpo de caoba, herrajes negros y pickups T-Bird.",
+      "Guitarra acústica jumbo con tapa de abeto macizo y fondo/laterales de arce flameado. Reconocida por su proyección potente y estética icónica, es ideal para escenarios grandes y grabaciones profesionales.",
     image:
-      "https://ik.imagekit.io/rollaivanh/Instrumentos/__static.gibson.com_product-images_USA_USAKRR84_Ebony_BAT4GSM00EBBC1_front.jpg?updatedAt=1751488491977",
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/Jimmy_Page_SJ200_Blade_2.webp",
     categoryId: 1,
-    stock: 0,
+    stock: 2,
   },
   {
-    name: "Les Paul Junior Tribute DC Bass - Worn Ebony",
-    price: 999,
+    id: 14,
+    name: "Gibson Thunderbird Bass Ebony",
+    price: 6790,
     description:
-      "Escala corta de 30”, cuerpo de caoba y humbucker de alta salida en el puente.",
+      "Bajo eléctrico de 4 cuerdas con cuerpo de caoba, mástil neck-through, dos humbuckers Thunderbird y acabado en negro brillante. Sonido profundo y agresivo, ideal para rock y metal.",
     image:
-      "https://ik.imagekit.io/rollaivanh/Instrumentos/__static.gibson.com_product-images_USA_USACYC512_Worn_Ebony_BAJDT00WECH1_1.jpg?updatedAt=1751488492111",
-    categoryId: 1,
-    stock: 0,
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/__static.gibson.com_product-images_USA_USAKRR84_Ebony_BAT4GSM00EBBC1_front.webp",
+    categoryId: 3,
+    stock: 5,
   },
 ];
 
@@ -206,14 +232,3 @@ const productsToPreLoad: IProduct[] = [
 //     stock: 10,
 //   },
 // ];
-
-export const preLoadProducts = async () => {
-  const products = await ProductRepository.find();
-  if (!products.length)
-    await AppDataSource.createQueryBuilder()
-      .insert()
-      .into(Product)
-      .values(productsToPreLoad)
-      .execute();
-  console.log("Products preloaded");
-};
