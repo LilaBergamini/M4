@@ -2,6 +2,7 @@
 
 import { IProduct } from "@/types";
 import axios from "axios";
+
 const axiosApiBack = axios.create({
   baseURL: process.env.API_URL, //CAMBIAR
 });

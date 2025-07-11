@@ -1,7 +1,7 @@
-export default interface ICategory {
+export interface ICategory {
   id: number;
   name: string;
-  // products?: IProduct[];
+  products?: IProduct[];
 }
 
 interface IOrder {
@@ -9,7 +9,7 @@ interface IOrder {
   status: string;
   date: Date;
   user: IUser;
-  // products: IProduct[];
+  products: IProduct[];
 }
 
 export interface IProduct {
@@ -40,19 +40,19 @@ export type Params = { slug: string[] };
 // type SearchParams = { [key: string]: string | string[] | undefined };
 
 //TODO: LLEVAR AL SERVICIO DE FETCH CUANDO LO IMPLEMENTEMOS
-export default interface CreateOrderDto {
+export interface CreateOrderDto {
   //POST
   userId: number;
   products: number[];
 }
 
-export default interface LoginUserDto {
+export interface LoginUserDto {
   //POST
   email: string;
   password: string;
 }
 
-export default interface RegisterUserDto {
+export interface RegisterUserDto {
   //POST
   name: string;
   email: string;

@@ -16,19 +16,19 @@ export default function Landing() {
 
       {/* Rectángulo negro con posicionamiento relativo */}
       <div className="w-screen bg-black h-[175px] relative flex items-center justify-center">
-        {/* Imagen izquierda */}
+        {/* Imagen izquierda */}s
         <Image
           src={Amplificador}
           alt="Amplificador"
           width={290}
-          className="object-contain absolute left-16 top-20 "
+          height={200} // ajustá según el aspecto real de la imagen
+          className="object-contain absolute left-16 top-20"
         />
-
-        {/* Imagen derecha */}
         <Image
           src={Firebird}
           alt="Firebird"
           width={250}
+          height={200} // ajustá según la proporción real
           className="object-contain absolute right-20 top-1/2 -translate-y-1/2"
         />
       </div>
