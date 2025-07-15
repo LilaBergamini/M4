@@ -1,6 +1,7 @@
 "use server";
 import axios from "axios";
 import { RegisterUserDto, LoginUserDto } from "@/types/index";
+import { LoginServiceResponse } from "./types";
 
 const axiosApiBack = axios.create({
   baseURL: process.env.API_URL,
@@ -32,7 +33,9 @@ export const postRegister = async (data: RegisterUserDto) => {
   }
 };
 
-export const postLogin = async (data: LoginUserDto) => {
+export const postLogin = async (
+  data: LoginUserDto
+): Promise<LoginServiceResponse> => {
   try {
     const res = await axiosApiBack.post("/users/login", data);
 
@@ -46,7 +49,7 @@ export const postLogin = async (data: LoginUserDto) => {
 
     return {
       message: "Usuario inició sesión correctamente",
-      data: res.data, // Aquí puedes devolver los datos del usuario o token si es necesario
+      data: res.data,
     };
   } catch (e: unknown) {
     if (e instanceof Error) {

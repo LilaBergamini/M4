@@ -3,12 +3,14 @@ import { Category } from "../entities/Category";
 import { CategoryRepository } from "../repositories/category.respository";
 
 interface ICategory {
+  id: number;
   name: string;
 }
 
 const categoriesToPreLoad: ICategory[] = [
-  { name: "Guitarras" },
-  { name: "Amplificadores" },
+  { id: 1, name: "Guitarras" },
+  { id: 2, name: "Amplificadores" },
+  { id: 3, name: "Bajos" },
 ];
 
 export const preLoadCategories = async () => {

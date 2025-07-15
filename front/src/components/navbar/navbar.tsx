@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { graduate, geistSans } from "@/styles/fonts";
 import { navLinks } from "./nav-links";
+// import { User } from "lucide-react";
 
 const isLoggedIn: boolean = false;
 

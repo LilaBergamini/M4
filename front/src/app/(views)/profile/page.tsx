@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import UserData from "./components/user-data";
 
 const Profile = () => {
   const products = [
@@ -38,46 +39,12 @@ const Profile = () => {
     },
   ];
 
-  const user = {
-    id: 2,
-    name: "Tomás Ríos",
-    email: "tomas.rios@example.com",
-    address: "Calle 9 de Julio 456, Córdoba, Argentina",
-    phone: "+54 9 351 123 4567",
-    role: "user",
-    orders: [
-      {
-        id: 2,
-        status: "approved",
-        date: "2025-07-08T15:00:00.000Z",
-        products: [products[0], products[2]], // productos comprados
-      },
-    ],
-  };
-
   return (
     <div className="max-w-xl mx-auto p-6 border border-gray-300 rounded-lg bg-white shadow-sm">
       <h2 className="text-2xl font-semibold mb-4 text-gray-800">
         Perfil del Usuario
       </h2>
-      <div className="mb-6 space-y-1 text-sm text-gray-700">
-        <p>
-          <span className="font-medium">Nombre:</span> {user.name}
-        </p>
-        <p>
-          <span className="font-medium">Email:</span> {user.email}
-        </p>
-        <p>
-          <span className="font-medium">Dirección:</span> {user.address}
-        </p>
-        <p>
-          <span className="font-medium">Teléfono:</span> {user.phone}
-        </p>
-        <p>
-          <span className="font-medium">Rol:</span> {user.role}
-        </p>
-      </div>
-
+      <UserData />
       <h3 className="text-xl font-semibold mb-3 text-gray-800">Órdenes</h3>
       <ul className="space-y-4">
         {user.orders.map((order) => (

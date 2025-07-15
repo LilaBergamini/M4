@@ -7,9 +7,15 @@ const axiosApiBack = axios.create({
   baseURL: process.env.API_URL, //CAMBIAR
 });
 
-export const getProducts = async () => {
+export const getProducts = async (
+  categoryId?: string | undefined
+): Promise<IProduct[]> => {
   try {
-    const res = await axiosApiBack.get("/products");
+    const endpoint = categoryId
+      ? `/products/category/${categoryId}`
+      : `/products`;
+
+    const res = await axiosApiBack.get(endpoint);
 
     if (!res.data || !Array.isArray(res.data)) {
       console.warn("Invalid products data format", res.data);
@@ -40,5 +46,25 @@ export const getProductById = async (id: string): Promise<IProduct | null> => {
       console.warn("Error fetching product", e?.message);
     }
     return null;
+  }
+};
+
+export const getProductsByCategory = async (
+  categoryId: string
+): Promise<IProduct[]> => {
+  try {
+    const res = await axiosApiBack.get("/products/category/" + categoryId);
+
+    if (!res.data || !Array.isArray(res.data)) {
+      console.warn("Invalid products by category data format", res.data);
+      return [];
+    }
+
+    return res.data;
+  } catch (e) {
+    if (e instanceof Error) {
+      console.warn("Error fetching products by category", e?.message);
+    }
+    return [];
   }
 };

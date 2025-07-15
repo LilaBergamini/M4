@@ -1,40 +1,100 @@
 "use client";
 
-import { Formik, Form, Field, ErrorMessage, FormikHelpers } from "formik";
-import * as Yup from "yup";
 import React from "react";
+import { EyeIcon, EyeOff } from "lucide-react";
+import * as yup from "yup";
 import { postLogin } from "@/services/auth";
-import { LoginUserDto } from "@/types";
+import { toast } from "react-toastify";
+import { useAuthContext } from "@/context/authContext";
+import { useRouter } from "next/navigation";
+import { routes } from "@/routes";
 
-export default function LoginForm() {
-  const initialValues: LoginUserDto = {
-    email: "",
-    password: "",
-  };
+// Esquema de validación con Yup
+const loginSchema = yup.object({
+  email: yup
+    .string()
+    .email("El correo electrónico debe ser válido")
+    .required("El correo electrónico es obligatorio"),
+  password: yup
+    .string()
+    .min(6, "La contraseña debe tener al menos 6 caracteres")
+    .required("La contraseña es obligatoria"),
+});
 
-  const validationSchema = Yup.object({
-    email: Yup.string()
-      .email("Por favor ingresá un email válido.")
-      .required("Este campo es obligatorio."),
-    password: Yup.string().required("Este campo es obligatorio."),
+const LoginForm = () => {
+  const { saveUserData } = useAuthContext();
+  const router = useRouter();
+  const [formData, setFormData] = React.useState({
+    email: "cande@example.com",
+    password: "SuperSegura123!",
   });
 
-  const handleSubmit = async (
-    values: LoginUserDto,
-    { setSubmitting }: FormikHelpers<LoginUserDto>
-  ) => {
-    const res = await postLogin(values);
+  const [errors, setErrors] = React.useState<Record<string, string>>({});
+  const [loading, setLoading] = React.useState(false);
+  const [showPassword, setShowPassword] = React.useState(false);
 
-    if (res.errors) {
-      alert(`Error: ${res.errors}`);
-    } else {
-      alert(res.message);
-      // Opcional: guardar token o redireccionar
-      // localStorage.setItem("token", res.data.token);
-      // router.push("/dashboard");
+  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [id]: value,
+    }));
+  };
+
+  const handleShowPassword = () => {
+    setShowPassword((prev) => !prev);
+  };
+
+  const handleValidation = async () => {
+    try {
+      await loginSchema.validate(formData, { abortEarly: false });
+      console.log("Validación exitosa");
+      setErrors({});
+    } catch (error) {
+      if (error instanceof yup.ValidationError) {
+        const newErrors: Record<string, string> = {};
+        error.inner.forEach((curr) => {
+          if (curr.path) {
+            newErrors[curr.path] = curr.message;
+          }
+        });
+        setErrors(newErrors);
+      }
     }
+  };
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    // Llama a la función de validación antes de enviar el formulario
+    handleValidation();
+    // Evita el comportamiento por defecto del formulario
+    e.preventDefault();
 
-    setSubmitting(false);
+    try {
+      setLoading(true);
+      const res = await postLogin(formData);
+
+      if (res?.errors) {
+        console.log("error", res);
+        return toast.error("Ocurrió un error al iniciar sesión");
+      }
+
+      console.log("respuesta", res.data);
+      toast.success("Inicio de sesión exitoso");
+
+      // guardar los datos de usuario
+      saveUserData(res.data);
+      // guardar el token en localStorage o cookies
+
+      // redireccionar a la página de inicio o dashboard
+      setTimeout(() => {
+        router.push(routes.home);
+      }, 2000);
+    } catch (error: unknown) {
+      toast.error("Ocurrió un error al iniciar sesión");
+    } finally {
+      setTimeout(() => {
+        setLoading(false);
+      }, 2000);
+    }
   };
 
   return (
@@ -46,45 +106,61 @@ export default function LoginForm() {
         Iniciar sesión
       </p>
 
-      <Formik
-        initialValues={initialValues}
-        validationSchema={validationSchema}
-        onSubmit={handleSubmit}
-      >
-        <Form className="space-y-4 text-sm">
-          {[
-            { name: "email", label: "Correo electrónico", type: "email" },
-            { name: "password", label: "Contraseña", type: "password" },
-          ].map(({ name, label, type }) => (
-            <div key={name}>
-              <label
-                htmlFor={name}
-                className="block font-medium text-black mb-1"
-              >
-                {label}
-              </label>
-              <Field
-                id={name}
-                name={name}
-                type={type}
-                className="block w-full bg-black text-white border border-gray-300 rounded-sm p-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
-              />
-              <ErrorMessage
-                name={name}
-                component="div"
-                className="text-red-600 text-xs mt-1"
-              />
-            </div>
-          ))}
+      <form onSubmit={onSubmit} className="space-y-4 text-sm">
+        <div>
+          <label htmlFor="email" className="block font-medium text-black mb-1">
+            Correo electrónico
+          </label>
+          <input
+            id="email"
+            type="email"
+            value={formData.email}
+            onChange={handleOnChange}
+            className="block w-full bg-black text-white border border-gray-300 rounded-sm p-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
+          />
+          {errors.email && (
+            <div className="text-red-600 text-xs mt-1">{errors.email}</div>
+          )}
+        </div>
 
-          <button
-            type="submit"
-            className="w-full bg-black text-white py-2 rounded-sm mt-4 hover:bg-opacity-90 transition"
+        <div>
+          <label
+            htmlFor="password"
+            className="block font-medium text-black mb-1"
           >
-            Iniciar sesión
-          </button>
-        </Form>
-      </Formik>
+            Contraseña
+          </label>
+          <div className="relative">
+            <input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              value={formData.password}
+              onChange={handleOnChange}
+              className="block w-full bg-black text-white border border-gray-300 rounded-sm p-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white pr-10"
+            />
+            <button
+              type="button"
+              onClick={handleShowPassword}
+              className="absolute inset-y-0 right-2 flex items-center text-white"
+            >
+              {showPassword ? <EyeOff size={18} /> : <EyeIcon size={18} />}
+            </button>
+          </div>
+          {errors.password && (
+            <div className="text-red-600 text-xs mt-1">{errors.password}</div>
+          )}
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-black text-white py-2 rounded-sm mt-4 hover:bg-opacity-90 transition"
+        >
+          {loading ? "Cargando..." : "Iniciar sesión"}
+        </button>
+      </form>
     </div>
   );
-}
+};
+
+export default LoginForm;

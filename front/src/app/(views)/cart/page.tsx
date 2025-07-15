@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import { products } from "@/helper/products";
 
 const Cart = () => {
   const cart = products.slice(0, 3); // productos simulados

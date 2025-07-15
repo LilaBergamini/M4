@@ -2,28 +2,8 @@ import { AppDataSource } from "../config/dataSource";
 import { Product } from "../entities/Product";
 import { ProductRepository } from "../repositories/product.repository";
 
-export const preLoadProducts = async () => {
-  const products = await ProductRepository.find();
-  if (!products.length)
-    await AppDataSource.createQueryBuilder()
-      .insert()
-      .into(Product)
-      .values(products)
-      .execute();
-  console.log("Products preloaded");
-};
-
-interface IProduct {
-  id: number;
-  name: string;
-  price: number;
-  description: string;
-  image: string;
-  categoryId: number;
-  stock: number;
-}
-
-export const products: IProduct[] = [
+export const preloadedProducts: IProduct[] = [
+  // Guitarras
   {
     id: 1,
     name: "1954 Les Paul Goldtop Reissue - Double Gold",
@@ -69,6 +49,19 @@ export const products: IProduct[] = [
     stock: 0,
   },
   {
+    id: 13,
+    name: "Gibson SJ-200 Heritage Cherry Sunburst",
+    price: 8690,
+    description:
+      "Guitarra acústica jumbo con tapa de abeto macizo y fondo/laterales de arce flameado. Reconocida por su proyección potente y estética icónica, es ideal para escenarios grandes y grabaciones profesionales.",
+    image:
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/Jimmy_Page_SJ200_Blade_2.webp",
+    categoryId: 1,
+    stock: 2,
+  },
+
+  // Amplificadores
+  {
     id: 5,
     name: "Blues Junior® IV 30th Anniversary",
     price: 2500,
@@ -76,7 +69,7 @@ export const products: IProduct[] = [
       "Amplificador a válvulas de 15W con altavoz Celestion A-Type y reverberación mejorada.",
     image:
       "https://ik.imagekit.io/rollaivanh/Instrumentos/2231500030_fen_amp_frt_1_nr.png?updatedAt=1751488502690",
-    categoryId: 1,
+    categoryId: 2,
     stock: 0,
   },
   {
@@ -87,7 +80,7 @@ export const products: IProduct[] = [
       "15W a válvulas, estética tweed, EQ de 3 bandas, reverb y altavoz Jensen C12N.",
     image:
       "https://ik.imagekit.io/rollaivanh/Instrumentos/0213205700_amp_frt_001_nr.png?updatedAt=1751488502781",
-    categoryId: 1,
+    categoryId: 2,
     stock: 0,
   },
   {
@@ -98,7 +91,7 @@ export const products: IProduct[] = [
       "Amplificador de 40W con 3 canales, loop de efectos, y altavoz Celestion A-Type.",
     image:
       "https://ik.imagekit.io/rollaivanh/Instrumentos/2231200000_amp_frt_001_nr.png?updatedAt=1751488502646",
-    categoryId: 1,
+    categoryId: 2,
     stock: 0,
   },
   {
@@ -109,7 +102,7 @@ export const products: IProduct[] = [
       "5W a válvulas con circuito de vibrato y altavoz de 10”, ideal para estudio.",
     image:
       "https://ik.imagekit.io/rollaivanh/Instrumentos/Fender%20%2068%20vibro%20champ%20custmo.png?updatedAt=1751488078866",
-    categoryId: 1,
+    categoryId: 2,
     stock: 0,
   },
   {
@@ -120,10 +113,11 @@ export const products: IProduct[] = [
       "85W a válvulas, doble canal con reverb y vibrato, y dos altavoces Celestion.",
     image:
       "https://ik.imagekit.io/rollaivanh/Instrumentos/fender%2068%20Custom%20Twin%20Reverb.png?updatedAt=1751488042737",
-    categoryId: 1,
+    categoryId: 2,
     stock: 0,
   },
 
+  // Bajos
   {
     id: 11,
     name: "Ibanez BTB1936 NTL",
@@ -147,17 +141,6 @@ export const products: IProduct[] = [
     stock: 4,
   },
   {
-    id: 13,
-    name: "Gibson SJ-200 Heritage Cherry Sunburst",
-    price: 8690,
-    description:
-      "Guitarra acústica jumbo con tapa de abeto macizo y fondo/laterales de arce flameado. Reconocida por su proyección potente y estética icónica, es ideal para escenarios grandes y grabaciones profesionales.",
-    image:
-      "https://ik.imagekit.io/rollaivanh/Instrumentos/Jimmy_Page_SJ200_Blade_2.webp",
-    categoryId: 1,
-    stock: 2,
-  },
-  {
     id: 14,
     name: "Gibson Thunderbird Bass Ebony",
     price: 6790,
@@ -170,65 +153,23 @@ export const products: IProduct[] = [
   },
 ];
 
-// const productsToPreLoad: IProduct[] = [
-//   {
-//     name: "iPhone 11",
-//     price: 699,
-//     description:
-//       "Experience power and elegance with the iPhone 11: capture stunning moments with its dual-camera system, enjoy exceptional performance, and immerse yourself in a brilliant Liquid Retina display. Discover a world of possibilities in the palm of your hand!",
-//     image:
-//       "https://www.apple.com/v/iphone-11/a/images/meta/og__f2j3dwkzna2u.png",
-//     categoryId: 1,
-//     stock: 10,
-//   },
-//   {
-//     name: "MacBook Air",
-//     price: 999,
-//     description:
-//       "Embrace efficiency and sophistication with the MacBook Air: lightweight design meets powerful performance, stunning Retina display brings your work to life, and all-day battery life keeps you productive wherever you go. Elevate your computing experience with the MacBook Air.",
-//     image:
-//       "https://www.apple.com/v/macbook-air/a/images/meta/og__d5k62k8b4qka.png",
-//     categoryId: 2,
-//     stock: 10,
-//   },
-//   {
-//     name: "iPad Pro",
-//     price: 799,
-//     description:
-//       "Unleash your creativity and productivity with the iPad Pro: powerful performance, stunning Liquid Retina display, and all-day battery life make the iPad Pro the perfect tool for work and play. Transform your ideas into reality with the iPad Pro.",
-//     image:
-//       "https://www.apple.com/v/ipad-pro/a/images/meta/og__d8m6x7smkntm.png",
-//     categoryId: 3,
-//     stock: 10,
-//   },
-//   {
-//     name: "Apple Watch Series 6",
-//     price: 399,
-//     description:
-//       "Stay connected and healthy with the Apple Watch Series 6: track your workouts, monitor your health, and stay in touch with the people and information you care about most. Experience the future of health and wellness with the Apple Watch Series 6.",
-//     image:
-//       "https://www.apple.com/v/apple-watch-series-6/a/images/meta/og__c1zv8c8n7q06.png",
-//     categoryId: 4,
-//     stock: 10,
-//   },
-//   {
-//     name: "AirPods Pro",
-//     price: 249,
-//     description:
-//       "Immerse yourself in sound with the AirPods Pro: active noise cancellation, transparency mode, and customizable fit make the AirPods Pro the perfect companion for music, calls, and everything in between. Elevate your audio experience with the AirPods Pro.",
-//     image:
-//       "https://www.apple.com/v/airpods-pro/a/images/meta/og__c1zv8c8n7q06.png",
-//     categoryId: 5,
-//     stock: 10,
-//   },
-//   {
-//     name: "HomePod mini",
-//     price: 99,
-//     description:
-//       "Elevate your home audio experience with the HomePod mini: immersive sound, intelligent assistant, and smart home hub make the HomePod mini the perfect addition to your home. Enjoy a world of music, news, and more with the HomePod mini.",
-//     image:
-//       "https://www.apple.com/v/homepod-mini/a/images/meta/og__d5k62k8b4qka.png",
-//     categoryId: 6,
-//     stock: 10,
-//   },
-// ];
+export const preLoadProducts = async () => {
+  const products = await ProductRepository.find();
+  if (!products.length)
+    await AppDataSource.createQueryBuilder()
+      .insert()
+      .into(Product)
+      .values(preloadedProducts)
+      .execute();
+  console.log("Products preloaded");
+};
+
+interface IProduct {
+  id: number;
+  name: string;
+  price: number;
+  description: string;
+  image: string;
+  categoryId: number;
+  stock: number;
+}

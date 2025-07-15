@@ -40,6 +40,7 @@ const RegisterForm = () => {
   ) => {
     const { confirmPassword, ...data } = values;
     console.log(confirmPassword);
+
     const res = await postRegister(data);
 
     if (res.errors) {
@@ -47,7 +48,6 @@ const RegisterForm = () => {
     } else {
       alert(res.message);
     }
-
     setSubmitting(false);
   };
 

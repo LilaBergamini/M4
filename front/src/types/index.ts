@@ -27,7 +27,7 @@ enum eRole {
   ADMIN = "admin",
   USER = "user",
 }
-interface IUser {
+export interface IUser {
   id: number;
   name: string;
   email: string;
@@ -37,8 +37,7 @@ interface IUser {
   orders: IOrder[];
 }
 export type Params = { slug: string[] };
-// type SearchParams = { [key: string]: string | string[] | undefined };
-
+export type SearchParams<T> = Promise<T>;
 //TODO: LLEVAR AL SERVICIO DE FETCH CUANDO LO IMPLEMENTEMOS
 export interface CreateOrderDto {
   //POST

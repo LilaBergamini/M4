@@ -16,3 +16,14 @@ export const getProductsByIdService = async (
 ): Promise<Product | null> => {
   return await ProductRepository.findOneBy({ id: Number(id) });
 };
+export const getProductsByCategoryService = async (
+  categoryId: string
+): Promise<Product[]> => {
+  if (categoryId == "all") {
+    return await getProductsService();
+  }
+
+  return await ProductRepository.find({
+    where: { categoryId: Number(categoryId) },
+  });
+};
