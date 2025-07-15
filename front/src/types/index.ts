@@ -38,7 +38,6 @@ export interface IUser {
 }
 export type Params = { slug: string[] };
 export type SearchParams<T> = Promise<T>;
-//TODO: LLEVAR AL SERVICIO DE FETCH CUANDO LO IMPLEMENTEMOS
 export interface CreateOrderDto {
   //POST
   userId: number;

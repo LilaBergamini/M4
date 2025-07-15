@@ -1,5 +1,6 @@
 import { AuthProvider } from "@/context/authContext";
 import "../styles/globals.css";
+import { CartProvider } from "@/context/cartContext";
 
 export default function RootLayout({
   children,
@@ -9,7 +10,9 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className="min-h-screen flex flex-col font-sans bg-white text-gray-900">
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <CartProvider>{children}</CartProvider>
+        </AuthProvider>
       </body>
     </html>
   );

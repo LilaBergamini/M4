@@ -4,7 +4,8 @@ import React from "react";
 import Image from "next/image";
 
 const Cart = () => {
-  const cart = products.slice(0, 3); // productos simulados
+  // este componente debe recibir de la base de datos o del local storage los elementos que ESE usuario haya cargado al carrito
+  // const cart = products.slice(0, 3); // productos simulados
 
   const total = cart.reduce((sum, product) => sum + product.price, 0);
 

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { graduate, geistSans } from "@/styles/fonts";
 import { navLinks } from "./nav-links";
+import { AuthNavbar } from "./auth-navbar";
 // import { User } from "lucide-react";
 
 const isLoggedIn: boolean = false;
@@ -32,24 +33,7 @@ const Navbar = () => {
               </li>
             ))}
         </ul>
-        <div>
-          {isLoggedIn ? (
-            <div className="text-xs uppercase font-light tracking-wide font-sans w-[10%]">
-              <Link href="/cart" className="hover:text-gray-300 transition">
-                Carrito
-              </Link>
-            </div>
-          ) : (
-            <div className="flex gap-4 text-sm uppercase font-light tracking-wide font-sans w-fit">
-              <Link href="/login" className="hover:text-gray-300 transition">
-                Login
-              </Link>
-              <Link href="/register" className="hover:text-gray-300 transition">
-                Register
-              </Link>
-            </div>
-          )}
-        </div>
+        <AuthNavbar />
       </nav>
     </header>
   );

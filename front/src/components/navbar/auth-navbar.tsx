@@ -8,10 +8,13 @@ import { IoCartOutline } from "react-icons/io5";
 import { IoLogOutOutline } from "react-icons/io5";
 import { PiUserCircleDuotone } from "react-icons/pi";
 import { usePathname } from "next/navigation";
+import { useCartContext } from "@/context/cartContext";
 
 export const AuthNavbar = () => {
   const { isAuth, resetUserData } = useAuthContext();
   const pathname = usePathname();
+  const { cart } = useCartContext();
+  console.log("Cart items:", cart);
   const user = {
     id: 1,
     name: "Candela Aznarez",
@@ -27,48 +30,47 @@ export const AuthNavbar = () => {
       location.href = routes.login;
       return;
     }
-
-    // Redirección a la home no con el router de Next sino forzando a que se re buildee toda la app de react de nuevo
     location.assign(routes.home);
   };
-};
 
-if (isAuth === null) {
-  return <div>Loading...</div>;
-}
-if (!isAuth) {
-  // Lo que se muestra si el usuario NO está autenticado
+  if (isAuth === null) {
+    return <div>Loading...</div>;
+  }
+
+  if (!isAuth) {
+    return (
+      <div>
+        <Link href={routes.login}>
+          <button className="bg-primary-500 text-white hover:bg-primary-700 px-4 py-2 rounded">
+            Iniciar Sesión
+          </button>
+        </Link>
+
+        <Link href={routes.register}>
+          <button className="border border-primary-500 text-primary-500 hover:bg-primary-100 px-4 py-2 rounded">
+            Registrarse
+          </button>
+        </Link>
+      </div>
+    );
+  }
+
   return (
-    <div>
-      <Link href={routes.login}>
-        <Button
-          label="Iniciar Sesión"
-          className="bg-primary-500 text-white hover:bg-primary-700"
-        />
+    <div className="flex items-center space-x-4 rtl:space-x-reverse">
+      <Link href={routes.cart}>
+        <IoCartOutline className="h-5 w-5 text-primary-500" />
       </Link>
 
-      <Link href={routes.register}>
-        <Button label="Registrarse" variant="outline" />
+      <Link href={routes.profile}>
+        <div className="flex items-center space-x-2 rtl:space-x-reverse">
+          <PiUserCircleDuotone className="h-8 w-8 text-primary-500" />
+          <span className="cursor-pointer font-medium">{user.name}</span>
+        </div>
       </Link>
+
+      <button onClick={logout} className="cursor-pointer">
+        <IoLogOutOutline className="h-5 w-5 text-primary-500" />
+      </button>
     </div>
   );
-}
-// Lo que se muestra si el usuario SÍ está autenticado
-return (
-  <div className="flex items-center space-x-4 rtl:space-x-reverse">
-    <Link href={routes.cart}>
-      <IoCartOutline className="h-5 w-5 text-primary-500" />
-    </Link>
-
-    <Link href={routes.profile}>
-      <div className="flex items-center space-x-2 rtl:space-x-reverse">
-        <PiUserCircleDuotone className="h-8 w-8 text-primary-500" />
-        <span className="cursor-pointer font-medium">{user.name}</span>
-      </div>
-    </Link>
-
-    <div onClick={logout} className="cursor-pointer">
-      <IoLogOutOutline className="h-5 w-5 text-primary-500" />
-    </div>
-  </div>
-);
+};
