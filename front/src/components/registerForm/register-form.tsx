@@ -5,6 +5,7 @@ import * as Yup from "yup";
 import React, { useState } from "react";
 import { postRegister } from "@/services/auth";
 import { RegisterUserDto } from "@/types/index";
+import { useRouter } from "next/navigation";
 
 const validationSchema = Yup.object({
   name: Yup.string().required("Este campo es obligatorio."),
@@ -34,12 +35,13 @@ const RegisterForm = () => {
     phone: "",
   };
 
+  const router = useRouter(); // Instancia del router
+
   const handleSubmit = async (
     values: typeof initialValues,
     { setSubmitting }: FormikHelpers<typeof initialValues>
   ) => {
-    const { confirmPassword, ...data } = values;
-    console.log(confirmPassword);
+    const { ...data } = values;
 
     const res = await postRegister(data);
 
@@ -47,7 +49,10 @@ const RegisterForm = () => {
       alert(`Error: ${res.errors}`);
     } else {
       alert(res.message);
+      // Redirigir a la página de login después de un registro exitoso
+      router.push("/login");
     }
+
     setSubmitting(false);
   };
 

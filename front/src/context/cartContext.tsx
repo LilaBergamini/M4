@@ -1,9 +1,16 @@
 "use client";
 
 import { IProduct } from "@/types";
-import { createContext, ReactNode, useContext, useState } from "react";
+import {
+  createContext,
+  ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+import { loadCartFromStorage, saveCartToStorage } from "@/lib/cartStorage";
 
-// 1. Define el tipo
+// Tipado del contexto
 type CartContextType = {
   cart: IProduct[];
   total: number;
@@ -13,10 +20,10 @@ type CartContextType = {
   resetCart: () => void;
 };
 
-// 2. Crea el contexto
+// Crear el contexto
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-// 3. Hook personalizado
+// Hook personalizado para consumir el contexto
 export const useCartContext = () => {
   const context = useContext(CartContext);
   if (!context)
@@ -24,19 +31,60 @@ export const useCartContext = () => {
   return context;
 };
 
-// 4. Provider
+// Componente proveedor del contexto
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cart, setCart] = useState<IProduct[]>([]);
-  const [total, setTotal] = useState<number>(0);
-  const [priceTotal, setPriceTotal] = useState<number>(0);
+  const [isLoading, setIsLoading] = useState(true); // NUEVO: flag de carga
 
-  const addToCart = (product: IProduct) => {};
-  const removeFromCart = (productId: number) => {};
-  const resetCart = () => {};
+  // Cargar carrito desde localStorage al montar
+  useEffect(() => {
+    const storedCart = loadCartFromStorage();
+    setCart(storedCart);
+    setIsLoading(false); // listo para renderizar
+  }, []);
+
+  // Guardar carrito en localStorage cada vez que cambia
+  useEffect(() => {
+    if (!isLoading) {
+      saveCartToStorage(cart);
+    }
+  }, [cart, isLoading]);
+
+  // Agregar producto al carrito (si no existe)
+  const addToCart = (product: IProduct) => {
+    setCart((prev) => {
+      const exists = prev.some((p) => p.id === product.id);
+      return exists ? prev : [...prev, product];
+    });
+  };
+
+  // Quitar producto por ID
+  const removeFromCart = (productId: number) => {
+    setCart((prev) => prev.filter((p) => p.id !== productId));
+  };
+
+  // Vaciar carrito
+  const resetCart = () => {
+    setCart([]);
+  };
+
+  // Datos derivados
+  const total = cart.length;
+  const priceTotal = cart.reduce((sum, product) => sum + product.price, 0);
+
+  // Evita renderizar si aún se está cargando el carrito
+  if (isLoading) return null;
 
   return (
     <CartContext.Provider
-      value={{ cart, total, priceTotal, addToCart, removeFromCart, resetCart }}
+      value={{
+        cart,
+        total,
+        priceTotal,
+        addToCart,
+        removeFromCart,
+        resetCart,
+      }}
     >
       {children}
     </CartContext.Provider>

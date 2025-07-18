@@ -5,6 +5,7 @@ import { IProduct } from "@/types/index";
 import Link from "next/link";
 import { routes } from "@/routes";
 import { usePathname } from "next/navigation";
+import AddToCartButton from "./addToCartButton";
 
 interface ProductCardProps {
   product: IProduct;
@@ -22,7 +23,7 @@ const ProductCard: FC<ProductCardProps> = ({ product }) => {
           alt={product.name}
           width={160}
           height={160}
-          className="object-contain h-auto" // ✅ evita el warning de aspect ratio
+          className="object-contain h-auto"
         />
       </div>
 
@@ -48,12 +49,7 @@ const ProductCard: FC<ProductCardProps> = ({ product }) => {
               + INFO
             </Link>
           )}
-          <Link
-            href={routes.cart}
-            className="bg-[#7b0000] text-white border border-black text-xs font-mono px-3 py-1 rounded-full hover:opacity-90 transition"
-          >
-            AGREGAR
-          </Link>
+          <AddToCartButton product={product} />
         </div>
       </div>
     </div>

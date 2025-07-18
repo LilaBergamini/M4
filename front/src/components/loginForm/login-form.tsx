@@ -25,8 +25,8 @@ const LoginForm = () => {
   const { saveUserData } = useAuthContext();
   const router = useRouter();
   const [formData, setFormData] = React.useState({
-    email: "cande@example.com",
-    password: "SuperSegura123!",
+    email: "",
+    password: "",
   });
 
   const [errors, setErrors] = React.useState<Record<string, string>>({});
@@ -63,16 +63,14 @@ const LoginForm = () => {
     }
   };
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    // Llama a la función de validación antes de enviar el formulario
-    handleValidation();
-    // Evita el comportamiento por defecto del formulario
     e.preventDefault();
+    handleValidation();
 
     try {
       setLoading(true);
       const res = await postLogin(formData);
 
-      if (res?.errors) {
+      if (res?.errors || !res?.data) {
         console.log("error", res);
         return toast.error("Ocurrió un error al iniciar sesión");
       }
@@ -80,11 +78,9 @@ const LoginForm = () => {
       console.log("respuesta", res.data);
       toast.success("Inicio de sesión exitoso");
 
-      // guardar los datos de usuario
       saveUserData(res.data);
-      // guardar el token en localStorage o cookies
+      localStorage.setItem("user", JSON.stringify(res.data));
 
-      // redireccionar a la página de inicio o dashboard
       setTimeout(() => {
         router.push(routes.home);
       }, 2000);

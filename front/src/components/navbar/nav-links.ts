@@ -22,8 +22,4 @@ export const navLinks: INavLinkItem[] = [
     href: routes.contacto,
     label: "Contacto",
   },
-  // {
-  //   href: routes.profile,
-  //   label: "Perfil",
-  // },
 ];
