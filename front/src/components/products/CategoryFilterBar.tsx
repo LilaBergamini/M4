@@ -1,6 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation"; // Importa el hook para manipular los parámetros de la URL
+import { useSearchParams } from "next/navigation";
 
 interface Props {
   categoryIds: string[];
@@ -9,11 +9,9 @@ interface Props {
 
 export const CategoryFilterBar = ({ categoryIds, categoryNames }: Props) => {
   const searchParams = useSearchParams();
-  const selectedCategory = searchParams.get("category") || "all"; // Obtiene la categoría seleccionada desde la URL (por defecto es "all")
-
+  const selectedCategory = searchParams.get("category") || "all";
   return (
     <div className="flex gap-2 flex-wrap mb-8">
-      {/* Enlace para mostrar todas las categorías */}
       <a
         href="?category=all"
         className={`bg-[#700000] text-white px-4 py-1 rounded-full text-sm font-medium hover:bg-[#5a0000] transition ${
@@ -22,7 +20,7 @@ export const CategoryFilterBar = ({ categoryIds, categoryNames }: Props) => {
       >
         Todas
       </a>
-      {/* Generación de los enlaces de las categorías */}
+
       {categoryIds.map((id) => (
         <a
           key={id}

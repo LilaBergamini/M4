@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { IUser, IOrder, IProduct } from "@/types";
 import { geistSans } from "@/styles/fonts";
+import { getOrders } from "@/services/orders";
+import { useAuthContext } from "@/context/authContext";
 
 interface ProfileViewProps {
   user: IUser;
@@ -9,24 +11,23 @@ interface ProfileViewProps {
 
 const ProfileView = ({ user }: ProfileViewProps) => {
   const [orders, setOrders] = useState<IOrder[]>([]);
-  const [loading, setLoading] = useState(true);
-
+  const [loading, setLoading] = useState(true); 
+  const { token } = useAuthContext();
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const res = await fetch(`/api/orders?userId=${user.id}`);
-        if (!res.ok) throw new Error("Error fetching orders");
-        const data = await res.json();
+        const data = await getOrders(user.id.toString(), token!);
+        console.log(data);
         setOrders(data);
+        setLoading(false); 
       } catch (error) {
         console.error("Error fetching orders:", error);
-      } finally {
-        setLoading(false);
+        setLoading(false); 
       }
     };
 
     fetchOrders();
-  }, [user.id]);
+  }, []);
 
   return (
     <div

@@ -18,6 +18,7 @@ export const getOrdersByUserId = catchedController(
   async (req: Request, res: Response) => {
     const userId = req.params.userId;
     const orders = await getOrdersByUserIdService(userId);
+    console.log(orders);
     res.send(orders);
   }
 );

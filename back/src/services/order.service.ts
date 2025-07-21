@@ -30,6 +30,7 @@ export const createOrderService = async (
 };
 
 export const getOrdersByUserIdService = async (userId: string) => {
+  console.log(userId);
   const id = Number(userId);
   if (isNaN(id)) throw new Error("Invalid user ID");
 

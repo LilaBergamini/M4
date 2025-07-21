@@ -9,6 +9,7 @@ const Profile = () => {
 
   if (!user) return <div>No user data available</div>;
 
+  console.log(user);
   return (
     <div>
       <ProfileView user={user} />

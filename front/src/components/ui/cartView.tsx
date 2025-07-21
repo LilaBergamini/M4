@@ -1,14 +1,43 @@
 "use client";
 
-import React, { useState } from "react";
 import Image from "next/image";
+import { useState } from "react";
 import { useCartContext } from "@/context/cartContext";
 import { useAuthContext } from "@/context/authContext";
+import { createOrder } from "@/services/orders";
+import { TruckElectric } from "lucide-react";
 
 const CartView = () => {
-  const { user } = useAuthContext();
+  const { user, token } = useAuthContext();
   const { cart, priceTotal, removeFromCart, resetCart } = useCartContext();
-  const [purchaseSuccess, setPurchaseSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const handlePurchase = async (userId, cart) => {
+    try {
+      setLoading(true);
+
+      const productIds = cart.map((item) => item.id);
+
+      if (!token) {
+        console.error("No token found. User might not be authenticated.");
+        return;
+      }
+
+      const order = await createOrder({ userId, products: productIds }, token);
+
+      console.log("Orden creada exitosamente:", order);
+      setSuccess(true);
+      setTimeout(() => {
+        setSuccess(false);
+      }, 3000);
+      resetCart();
+    } catch (error) {
+      console.error("Error al crear la orden:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   if (!user) {
     return (
@@ -17,11 +46,6 @@ const CartView = () => {
       </div>
     );
   }
-
-  const handlePurchase = () => {
-    resetCart();
-    setPurchaseSuccess(true);
-  };
 
   return (
     <div className="max-w-xl mx-auto p-6 border border-gray-300 rounded-lg bg-white shadow-sm mt-10">
@@ -46,7 +70,6 @@ const CartView = () => {
             key={product.id}
             className="flex items-center gap-6 border border-gray-200 p-4 rounded-md bg-gray-50 text-sm text-gray-700"
           >
-            {/* Imagen del producto */}
             <div className="w-24 h-24 relative">
               <Image
                 src={product.image}
@@ -72,7 +95,7 @@ const CartView = () => {
         ))}
       </ul>
 
-      {purchaseSuccess && (
+      {success && (
         <div className="text-green-600 text-center font-medium text-sm mb-4">
           Compra realizada con éxito. ¡Muchas gracias!
         </div>
@@ -84,10 +107,11 @@ const CartView = () => {
             Total: ${priceTotal.toFixed(2)}
           </div>
           <button
-            onClick={handlePurchase}
+            onClick={() => handlePurchase(user.id.toString(), cart)}
             className="bg-black text-white text-sm px-4 py-2 rounded hover:bg-gray-800 transition"
+            disabled={loading}
           >
-            Realizar compra
+            {loading ? "Procesando..." : "Realizar compra"}
           </button>
         </div>
       )}
