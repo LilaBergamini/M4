@@ -35,7 +35,7 @@ const RegisterForm = () => {
     phone: "",
   };
 
-  const router = useRouter(); // Instancia del router
+  const router = useRouter();
 
   const handleSubmit = async (
     values: typeof initialValues,
@@ -49,7 +49,7 @@ const RegisterForm = () => {
       alert(`Error: ${res.errors}`);
     } else {
       alert(res.message);
-      // Redirigir a la página de login después de un registro exitoso
+
       router.push("/login");
     }
 
@@ -57,11 +57,11 @@ const RegisterForm = () => {
   };
 
   return (
-    <div className="w-full max-w-sm px-6 py-6 bg-white/90 rounded-md shadow-md sm:px-8 sm:py-8">
-      <h1 className="text-center text-3xl font-graduate mb-1 text-black">
+    <div className="w-full max-w-md px-6 py-4 bg-black  shadow-md sm:px-8 sm:py-6 ">
+      <h1 className="text-center text-3xl font-graduate mb-0 text-white">
         C.H.I
       </h1>
-      <p className="text-center text-sm text-gray-800 mb-6 uppercase tracking-wide">
+      <p className="text-center text-sm text-gray-300 mb-4 uppercase tracking-wide">
         Registrate
       </p>
 
@@ -70,7 +70,7 @@ const RegisterForm = () => {
         validationSchema={validationSchema}
         onSubmit={handleSubmit}
       >
-        <Form className="space-y-4 text-sm">
+        <Form className="space-y-3 text-sm">
           {[
             { name: "name", label: "Nombre completo", type: "text" },
             { name: "email", label: "Correo electrónico", type: "email" },
@@ -90,7 +90,7 @@ const RegisterForm = () => {
             <div key={name}>
               <label
                 htmlFor={name}
-                className="block font-medium text-black mb-1"
+                className="block font-medium text-white mb-1"
               >
                 {label}
               </label>
@@ -98,19 +98,19 @@ const RegisterForm = () => {
                 id={name}
                 name={name}
                 type={type}
-                className="block w-full bg-black text-white border border-gray-300 rounded-sm p-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
+                className="block w-full bg-white text-black border border-gray-300 rounded-sm p-1.5 text-sm placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-white"
               />
               <ErrorMessage
                 name={name}
                 component="div"
-                className="text-red-600 text-xs mt-1"
+                className="text-red-500 text-xs mt-1"
               />
             </div>
           ))}
 
           <button
             type="button"
-            className="text-sm text-blue-500"
+            className="text-xs  text-white mb-1"
             onClick={togglePasswordVisibility}
           >
             {showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
@@ -118,7 +118,7 @@ const RegisterForm = () => {
 
           <button
             type="submit"
-            className="w-full bg-black text-white py-2 rounded-sm mt-4 hover:bg-opacity-90 transition"
+            className="w-full bg-white text-black py-2 rounded-sm mt-2 hover:bg-gray-200 transition"
           >
             Crear cuenta
           </button>

@@ -48,17 +48,6 @@ export const preloadedProducts: IProduct[] = [
     categoryId: 1,
     stock: 0,
   },
-  {
-    id: 13,
-    name: "Gibson SJ-200 Heritage Cherry Sunburst",
-    price: 8690,
-    description:
-      "Guitarra acústica jumbo con tapa de abeto macizo y fondo/laterales de arce flameado. Reconocida por su proyección potente y estética icónica, es ideal para escenarios grandes y grabaciones profesionales.",
-    image:
-      "https://ik.imagekit.io/rollaivanh/Instrumentos/Jimmy_Page_SJ200_Blade_2.webp",
-    categoryId: 1,
-    stock: 2,
-  },
 
   // Amplificadores
   {
@@ -120,34 +109,34 @@ export const preloadedProducts: IProduct[] = [
   // Bajos
   {
     id: 11,
-    name: "Ibanez BTB1936 NTL",
+    name: "Tobias Classic IV Satin Natural",
     price: 6250,
     description:
       "Bajo eléctrico de 6 cuerdas con cuerpo de fresno con tapa de arce rizado, mástil de cinco piezas de arce/panga panga y electrónica premium Aguilar. Ideal para bajistas profesionales que buscan rango extendido y versatilidad tonal.",
     image:
-      "https://ik.imagekit.io/rollaivanh/Instrumentos/TBCL4SNAGH1_2_Front.webp",
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/TBCL4SNAGH1_2_Front.png?updatedAt=1752071363598",
     categoryId: 3,
     stock: 3,
   },
   {
     id: 12,
-    name: "Ibanez BTB845 NTL",
+    name: "Tobias Killer B V Satin Natural",
     price: 5450,
     description:
       "Bajo eléctrico de 5 cuerdas con cuerpo de okoume y tapa de nogal, mástil de arce y nogal de cinco piezas, diapasón de jatoba, y pastillas Bartolini. Sonido cálido y definido, ideal para estilos modernos y técnicos.",
     image:
-      "https://ik.imagekit.io/rollaivanh/Instrumentos/TBKB5SNABH1_2_Front.webp",
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/TBKB5SNABH1_2_Front.png?updatedAt=1752071362626",
     categoryId: 3,
     stock: 4,
   },
   {
     id: 14,
-    name: "Gibson Thunderbird Bass Ebony",
+    name: "Tobias Growler V Satin Natural",
     price: 6790,
     description:
-      "Bajo eléctrico de 4 cuerdas con cuerpo de caoba, mástil neck-through, dos humbuckers Thunderbird y acabado en negro brillante. Sonido profundo y agresivo, ideal para rock y metal.",
+      "Bajo eléctrico de 5 cuerdas con cuerpo de caoba, mástil neck-through, dos humbuckers Thunderbird y acabado en negro brillante. Sonido profundo y agresivo, ideal para rock y metal.",
     image:
-      "https://ik.imagekit.io/rollaivanh/Instrumentos/__static.gibson.com_product-images_USA_USAKRR84_Ebony_BAT4GSM00EBBC1_front.webp",
+      "https://ik.imagekit.io/rollaivanh/Instrumentos/TBGR5SNABH1_2_Front.png?updatedAt=1752071362893",
     categoryId: 3,
     stock: 5,
   },

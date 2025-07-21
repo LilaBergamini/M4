@@ -4,7 +4,7 @@ export interface ICategory {
   products?: IProduct[];
 }
 
-interface IOrder {
+export interface IOrder {
   id: number;
   status: string;
   date: Date;

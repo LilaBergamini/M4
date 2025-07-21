@@ -5,11 +5,15 @@ import { CategoryFilterBar } from "@/components/products/CategoryFilterBar";
 import { ProductGroup } from "@/components/products/ProductGroup";
 
 interface Props {
-  searchParams?: { category?: string };
+  searchParams: { [key: string]: string | string[] | undefined };
 }
 
 export default async function ProductsPage({ searchParams }: Props) {
-  const categoryId = searchParams?.category;
+  const categoryId =
+    typeof searchParams.category === "string"
+      ? searchParams.category
+      : undefined;
+
   const products: IProduct[] = await getProducts(categoryId);
 
   const categoryNames: Record<string, string> = {
@@ -34,12 +38,12 @@ export default async function ProductsPage({ searchParams }: Props) {
 
   return (
     <section className="py-10 px-6">
-      <h2 className="text-2xl font-bold mb-4">Ver todas</h2>
-
-      <CategoryFilterBar
-        categoryIds={categoryIds}
-        categoryNames={categoryNames}
-      />
+      <div className="flex justify-center mb-6">
+        <CategoryFilterBar
+          categoryIds={categoryIds}
+          categoryNames={categoryNames}
+        />
+      </div>
 
       {Object.entries(groupedByCategory).map(([id, group]) => (
         <ProductGroup

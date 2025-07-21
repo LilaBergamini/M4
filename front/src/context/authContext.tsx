@@ -1,5 +1,5 @@
 "use client";
-import { IUser } from "@/types";
+import { IOrder, IUser } from "@/types";
 import { createContext, useContext, useState, useEffect, JSX } from "react";
 import { LoginResponse } from "@/services/types";
 
@@ -9,6 +9,7 @@ type AuthContextType = {
   token: string | null;
   saveUserData: (data: LoginResponse) => void;
   resetUserData: () => void;
+  updateUserOrders: (newOrder: IOrder) => void;
 };
 
 type StoredAuthData = {
@@ -45,6 +46,27 @@ export const AuthProvider = ({
     localStorage.removeItem(AUTH_KEY);
   };
 
+  const updateUserOrders = (newOrder: IOrder) => {
+    if (!user) return;
+
+    const updatedUser: IUser = {
+      ...user,
+      orders: [...(user.orders || []), newOrder],
+    };
+
+    setUser(updatedUser);
+
+    // Actualizar también en localStorage
+    const storedData = JSON.parse(localStorage.getItem(AUTH_KEY) || "{}");
+
+    const updatedStoredData = {
+      ...storedData,
+      user: updatedUser,
+    };
+
+    localStorage.setItem(AUTH_KEY, JSON.stringify(updatedStoredData));
+  };
+
   useEffect(() => {
     const storage = JSON.parse(localStorage.getItem(AUTH_KEY) || "{}");
 
@@ -73,7 +95,14 @@ export const AuthProvider = ({
 
   return (
     <AuthContext.Provider
-      value={{ isAuth, user, token, saveUserData, resetUserData }}
+      value={{
+        isAuth,
+        user,
+        token,
+        saveUserData,
+        resetUserData,
+        updateUserOrders,
+      }}
     >
       {children}
     </AuthContext.Provider>

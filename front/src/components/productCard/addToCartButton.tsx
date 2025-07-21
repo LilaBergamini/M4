@@ -14,7 +14,7 @@ interface AddToCartButtonProps {
 const AddCartButton: FC<AddToCartButtonProps> = ({ product }) => {
   const router = useRouter();
   const { isAuth } = useAuthContext();
-  const { addToCart } = useCartContext();
+  const { addToCart, cart } = useCartContext();
 
   const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
@@ -24,13 +24,21 @@ const AddCartButton: FC<AddToCartButtonProps> = ({ product }) => {
       return;
     }
 
-    return addToCart(product);
+    const isProductInCart = cart.some((p) => p.id === product.id);
+
+    if (isProductInCart) {
+      alert("Este producto ya está en tu carrito.");
+      return;
+    }
+
+    addToCart(product);
+
+    alert("Producto agregado al carrito");
   };
 
   return (
     <button
       onClick={handleAddToCart}
-      aria-label={`Agregar ${product.name} al carrito`}
       className="bg-[#7b0000] text-white border border-black text-xs font-mono px-3 py-1 rounded-full hover:opacity-90 transition"
     >
       AGREGAR

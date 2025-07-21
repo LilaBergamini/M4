@@ -50,7 +50,7 @@ export default function Home() {
       <Slider {...settings}>
         {products.map((product) => (
           <div key={product.id} className="px-2">
-            <div className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-md p-4 h-full flex flex-col items-center">
+            <div className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-md p-4 h-[480px] flex flex-col items-center justify-between">
               <Image
                 src={product.image}
                 alt={product.name}
@@ -61,9 +61,7 @@ export default function Home() {
               <h3 className="text-lg font-semibold text-gray-800 mb-2 text-center">
                 {product.name}
               </h3>
-              <p className="text-gray-600 text-sm text-center mb-2">
-                {product.description?.slice(0, 70)}...
-              </p>
+
               <p className="text-black font-bold text-lg">${product.price}</p>
             </div>
           </div>

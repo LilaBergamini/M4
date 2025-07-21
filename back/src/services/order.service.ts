@@ -28,3 +28,18 @@ export const createOrderService = async (
   await OrderRepository.save(newOrder);
   return newOrder;
 };
+
+export const getOrdersByUserIdService = async (userId: string) => {
+  const id = Number(userId);
+  if (isNaN(id)) throw new Error("Invalid user ID");
+
+  const orders = await OrderRepository.find({
+    where: {
+      user: { id },
+    },
+    relations: ["products", "user"],
+    order: { date: "DESC" },
+  });
+
+  return orders;
+};

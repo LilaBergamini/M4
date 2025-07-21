@@ -46,7 +46,7 @@ const ProductCard: FC<ProductCardProps> = ({ product }) => {
               href={`${routes.product_detail}/${product.id}/${product.name}`}
               className="bg-[#7b0000] text-white border border-black text-xs font-mono px-3 py-1 rounded-full hover:opacity-90 transition"
             >
-              + INFO
+              INFO
             </Link>
           )}
           <AddToCartButton product={product} />

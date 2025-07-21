@@ -8,8 +8,9 @@ import { toast } from "react-toastify";
 import { useAuthContext } from "@/context/authContext";
 import { useRouter } from "next/navigation";
 import { routes } from "@/routes";
+import { geistSans } from "@/styles/fonts";
 
-// Esquema de validación con Yup
+// Validación
 const loginSchema = yup.object({
   email: yup
     .string()
@@ -28,7 +29,6 @@ const LoginForm = () => {
     email: "",
     password: "",
   });
-
   const [errors, setErrors] = React.useState<Record<string, string>>({});
   const [loading, setLoading] = React.useState(false);
   const [showPassword, setShowPassword] = React.useState(false);
@@ -41,70 +41,63 @@ const LoginForm = () => {
     }));
   };
 
-  const handleShowPassword = () => {
-    setShowPassword((prev) => !prev);
-  };
+  const handleShowPassword = () => setShowPassword((prev) => !prev);
 
   const handleValidation = async () => {
     try {
       await loginSchema.validate(formData, { abortEarly: false });
-      console.log("Validación exitosa");
       setErrors({});
     } catch (error) {
       if (error instanceof yup.ValidationError) {
         const newErrors: Record<string, string> = {};
         error.inner.forEach((curr) => {
-          if (curr.path) {
-            newErrors[curr.path] = curr.message;
-          }
+          if (curr.path) newErrors[curr.path] = curr.message;
         });
         setErrors(newErrors);
       }
     }
   };
+
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    handleValidation();
+    await handleValidation();
 
     try {
       setLoading(true);
       const res = await postLogin(formData);
 
       if (res?.errors || !res?.data) {
-        console.log("error", res);
         return toast.error("Ocurrió un error al iniciar sesión");
       }
 
-      console.log("respuesta", res.data);
       toast.success("Inicio de sesión exitoso");
-
       saveUserData(res.data);
       localStorage.setItem("user", JSON.stringify(res.data));
 
       setTimeout(() => {
         router.push(routes.home);
       }, 2000);
-    } catch (error: unknown) {
+    } catch {
       toast.error("Ocurrió un error al iniciar sesión");
     } finally {
-      setTimeout(() => {
-        setLoading(false);
-      }, 2000);
+      setTimeout(() => setLoading(false), 2000);
     }
   };
 
   return (
-    <div className="w-full max-w-sm px-6 py-6 bg-white/90 rounded-md shadow-md sm:px-8 sm:py-8">
-      <h1 className="text-center text-3xl font-graduate mb-1 text-black">
+    <div
+      className={`w-full max-w-md px-6 py-6 bg-black rounded-md shadow-md sm:px-8 sm:py-8 `}
+    >
+      <h1 className="text-center text-3xl font-graduate mb-1 text-white">
         C.H.I
       </h1>
-      <p className="text-center text-sm text-gray-800 mb-6 uppercase tracking-wide">
+      <p className="text-center text-sm text-gray-300 mb-6 uppercase tracking-wide">
         Iniciar sesión
       </p>
 
       <form onSubmit={onSubmit} className="space-y-4 text-sm">
         <div>
-          <label htmlFor="email" className="block font-medium text-black mb-1">
+          <label htmlFor="email" className="block font-medium text-white mb-1">
             Correo electrónico
           </label>
           <input
@@ -112,17 +105,17 @@ const LoginForm = () => {
             type="email"
             value={formData.email}
             onChange={handleOnChange}
-            className="block w-full bg-black text-white border border-gray-300 rounded-sm p-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
+            className="block w-full bg-white text-black border border-gray-300 rounded-sm p-2 text-sm placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-white"
           />
           {errors.email && (
-            <div className="text-red-600 text-xs mt-1">{errors.email}</div>
+            <div className="text-red-500 text-xs mt-1">{errors.email}</div>
           )}
         </div>
 
         <div>
           <label
             htmlFor="password"
-            className="block font-medium text-black mb-1"
+            className="block font-medium text-white mb-1"
           >
             Contraseña
           </label>
@@ -132,25 +125,25 @@ const LoginForm = () => {
               type={showPassword ? "text" : "password"}
               value={formData.password}
               onChange={handleOnChange}
-              className="block w-full bg-black text-white border border-gray-300 rounded-sm p-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white pr-10"
+              className="block w-full bg-white text-black border border-gray-300 rounded-sm p-2 text-sm placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-white pr-10"
             />
             <button
               type="button"
               onClick={handleShowPassword}
-              className="absolute inset-y-0 right-2 flex items-center text-white"
+              className="absolute inset-y-0 right-2 flex items-center text-black"
             >
               {showPassword ? <EyeOff size={18} /> : <EyeIcon size={18} />}
             </button>
           </div>
           {errors.password && (
-            <div className="text-red-600 text-xs mt-1">{errors.password}</div>
+            <div className="text-red-500 text-xs mt-1">{errors.password}</div>
           )}
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-black text-white py-2 rounded-sm mt-4 hover:bg-opacity-90 transition"
+          className="w-full bg-white text-black py-2 rounded-sm mt-4 hover:bg-gray-200 transition"
         >
           {loading ? "Cargando..." : "Iniciar sesión"}
         </button>

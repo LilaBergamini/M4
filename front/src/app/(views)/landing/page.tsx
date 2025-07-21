@@ -35,7 +35,7 @@ export default function Landing() {
         className="absolute inset-0 flex items-center justify-center z-10 px-4"
         style={{ paddingTop: "15px" }}
       >
-        <p className="text-white text-center max-w-xl text-lg leading-relaxed">
+        <p className="text-gold text-center max-w-xl text-lg leading-relaxed">
           Desde 2017, en Custom Hangar Instruments nos especializamos en
           instrumentos de alta gama, seleccionados por su calidad, autenticidad
           y valor sonoro. <br />
