@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useCartContext } from "@/context/cartContext";
 import { useAuthContext } from "@/context/authContext";
 import { createOrder } from "@/services/orders";
-import { TruckElectric } from "lucide-react";
 
 const CartView = () => {
   const { user, token } = useAuthContext();

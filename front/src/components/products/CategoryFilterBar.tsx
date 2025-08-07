@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 
 interface Props {
   categoryIds: string[];
-  categoryNames: Record<string, string>;
+  categoryNames: Record<string, string> | undefined;
 }
 
 export const CategoryFilterBar = ({ categoryIds, categoryNames }: Props) => {
@@ -29,7 +29,7 @@ export const CategoryFilterBar = ({ categoryIds, categoryNames }: Props) => {
             selectedCategory === id ? "bg-[#5a0000]" : ""
           }`}
         >
-          {categoryNames[id] || `Categoría ${id}`}
+          {(categoryNames && categoryNames[id]) || `Categoría ${id}`}
         </a>
       ))}
     </div>

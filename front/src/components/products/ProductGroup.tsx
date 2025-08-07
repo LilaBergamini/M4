@@ -1,6 +1,6 @@
 import { IProduct } from "@/types";
 import ProductCard from "@/components/productCard/productCard";
-import { geistSans } from "@/styles/fonts";
+
 
 interface Props {
   group: IProduct[];

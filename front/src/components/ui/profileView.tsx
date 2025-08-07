@@ -11,7 +11,7 @@ interface ProfileViewProps {
 
 const ProfileView = ({ user }: ProfileViewProps) => {
   const [orders, setOrders] = useState<IOrder[]>([]);
-  const [loading, setLoading] = useState(true); 
+  const [loading, setLoading] = useState(true);
   const { token } = useAuthContext();
   useEffect(() => {
     const fetchOrders = async () => {
@@ -19,15 +19,15 @@ const ProfileView = ({ user }: ProfileViewProps) => {
         const data = await getOrders(user.id.toString(), token!);
         console.log(data);
         setOrders(data);
-        setLoading(false); 
+        setLoading(false);
       } catch (error) {
         console.error("Error fetching orders:", error);
-        setLoading(false); 
+        setLoading(false);
       }
     };
 
     fetchOrders();
-  }, []);
+  }, [token, user.id]);
 
   return (
     <div

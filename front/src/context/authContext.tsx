@@ -30,7 +30,7 @@ export const AuthProvider = ({
   const [isAuth, setIsAuth] = useState<boolean | null>(null);
   const [user, setUser] = useState<IUser | null>(null);
   const [token, setToken] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true); // ✅ nuevo estado
+  const [isLoading, setIsLoading] = useState(true); // nuevo estado
 
   const saveUserData = (data: LoginResponse) => {
     setUser(data.user);
@@ -84,7 +84,7 @@ export const AuthProvider = ({
     setIsLoading(false);
   }, []);
 
-  // ✅ Mostramos loader mientras se verifica sesión
+  // Mostramos loader mientras se verifica sesión
   if (isLoading) {
     return (
       <div className="w-full h-screen flex items-center justify-center text-gray-600">

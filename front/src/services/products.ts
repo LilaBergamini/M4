@@ -1,6 +1,6 @@
 "use server";
 
-import { IProduct } from "@/types";
+import { ICategory, IProduct } from "@/types";
 import axios from "axios";
 
 const axiosApiBack = axios.create({
@@ -66,5 +66,23 @@ export const getProductsByCategory = async (
       console.warn("Error fetching products by category", e?.message);
     }
     return [];
+  }
+};
+
+export const getCategories = async (): Promise<ICategory[] | null> => {
+  try {
+    const res = await axiosApiBack.get("/products/categories");
+
+    if (!res.data) {
+      console.warn("Invalid category data format", res.data);
+      return null;
+    }
+
+    return res.data;
+  } catch (e) {
+    if (e instanceof Error) {
+      console.warn("Error fetching category", e?.message);
+    }
+    return null;
   }
 };

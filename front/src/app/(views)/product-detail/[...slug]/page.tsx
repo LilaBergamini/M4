@@ -7,7 +7,7 @@ import { getProductById } from "@/services/products";
 type Params = { slug: string[] };
 
 export default async function Page({ params }: { params: Params }) {
-  const { slug } = await params;
+  const { slug } = params;
   const [id] = slug;
 
   const product = await getProductById(id);

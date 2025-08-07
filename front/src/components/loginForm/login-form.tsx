@@ -8,7 +8,6 @@ import { toast } from "react-toastify";
 import { useAuthContext } from "@/context/authContext";
 import { useRouter } from "next/navigation";
 import { routes } from "@/routes";
-import { geistSans } from "@/styles/fonts";
 
 // Validación
 const loginSchema = yup.object({

@@ -17,13 +17,14 @@ const ProductCard: FC<ProductCardProps> = ({ product }) => {
 
   return (
     <div className="bg-white shadow-sm rounded-md overflow-hidden w-full max-w-xs mx-auto border border-gray-200">
-      <div className="w-full h-40 bg-gray-100 flex items-center justify-center">
+      <div className="relative w-full h-40 bg-gray-100">
         <Image
           src={product.image}
           alt={product.name}
-          width={160}
-          height={160}
-          className="object-contain h-auto"
+          fill
+          className="object-contain"
+          priority
+          sizes="(max-width: 640px) 100vw, 240px"
         />
       </div>
 
