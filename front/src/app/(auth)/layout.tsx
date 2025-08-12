@@ -1,5 +1,6 @@
 "use client";
 
+import Navbar from "@/components/navbar/navbar";
 import Image from "next/image";
 import { ReactNode } from "react";
 
@@ -10,6 +11,9 @@ export default function LoginRegisterLayout({
 }) {
   return (
     <main className="relative min-h-screen w-full">
+      <div className="relative z-40">
+        <Navbar />
+      </div>
       <Image
         src="/valvulas.jpg"
         alt="Fondo completo"

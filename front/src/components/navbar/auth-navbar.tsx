@@ -11,6 +11,9 @@ export const AuthNavbar = () => {
   const { isAuth, resetUserData, user } = useAuthContext();
   const pathname = usePathname();
 
+  const showLogin = pathname === "/login";
+  const showRegister = pathname === "/register";
+
   const logout = () => {
     resetUserData();
     if (pathname === routes.home) {
@@ -27,17 +30,21 @@ export const AuthNavbar = () => {
   if (!isAuth) {
     return (
       <div className="flex items-center space-x-4 rtl:space-x-reverse">
-        <Link href={routes.login}>
-          <button className="text-xs font-medium font-sans text-white uppercase tracking-wide hover:text-primary-300 transition">
-            Iniciar Sesión
-          </button>
-        </Link>
+        {!showLogin && (
+          <Link href={routes.login}>
+            <button className="text-xs font-medium font-sans text-white uppercase tracking-wide hover:text-primary-300 transition">
+              Iniciar Sesión
+            </button>
+          </Link>
+        )}
 
-        <Link href={routes.register}>
-          <button className="text-xs font-medium font-sans text-white uppercase tracking-wide border border-white px-3 py-1 rounded hover:bg-white hover:text-black transition">
-            Registrarse
-          </button>
-        </Link>
+        {!showRegister && (
+          <Link href={routes.register}>
+            <button className="text-xs font-medium font-sans text-white uppercase tracking-wide border border-white px-3 py-1 rounded hover:bg-white hover:text-black transition">
+              Registrarse
+            </button>
+          </Link>
+        )}
       </div>
     );
   }
