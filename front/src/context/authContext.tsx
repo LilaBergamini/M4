@@ -88,7 +88,7 @@ export const AuthProvider = ({
   if (isLoading) {
     return (
       <div className="w-full h-screen flex items-center justify-center text-gray-600">
-        Cargando sesión...
+        Cargando ...
       </div>
     );
   }

@@ -24,7 +24,7 @@ export const artistas: Artista[] = [
     id: 3,
     nombre: "Gaby Carámbula",
     descripcion:
-      "Cantautora y guitarrista con una larga trayectoria en la escena local. Desde 2021 usa nuestras guitarras tanto en estudio como en shows acústicos.",
+      "Cantautor y guitarrista con una larga trayectoria en la escena local. Desde 2021 usa nuestras guitarras tanto en estudio como en shows acústicos.",
     imagen: "/Artist/gaby.webp",
   },
   {

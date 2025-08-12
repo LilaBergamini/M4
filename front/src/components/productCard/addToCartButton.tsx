@@ -20,7 +20,11 @@ const AddCartButton: FC<AddToCartButtonProps> = ({ product }) => {
     e.stopPropagation();
 
     if (!isAuth) {
-      router.push(routes.login);
+      alert("Debe iniciar sesion para agregar productos");
+
+      setTimeout(() => {
+        router.push(routes.login);
+      }, 3000);
       return;
     }
 

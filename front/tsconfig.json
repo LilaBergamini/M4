@@ -29,7 +29,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     "src/app/(views)/landing/page.tsx",
-    "src/app/(static)/land.txt"
+    "src/app/(auth)/land.txt"
   ],
   "exclude": ["node_modules"]
 }
