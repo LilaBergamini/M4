@@ -6,31 +6,29 @@ export default function Landing() {
     <section className="pt-[10px] pb-10 flex flex-col justify-center items-center gap-y-[75px]">
       <div
         className={`text-center font-graduate text-black text-4xl mb-4 w-[350px] ${graduate.variable} relative`}
-        style={{ top: "-20px" }} // Levantamos el título un poco
+        style={{ top: "-20px" }}
       >
         Custom Hangar Instruments
       </div>
 
-      {/* Rectángulo negro con posicionamiento relativo */}
       <div className="w-screen bg-black h-[175px] relative flex items-center justify-center">
-        {/* Imagen izquierda */}
         <Image
-          src="/AmplificadorLanding.png" // Ruta correcta a la imagen en public
+          src="/AmplificadorLanding.png"
           alt="Amplificador"
           width={290}
-          height={200} // Ajusta según el aspecto real de la imagen
-          className="object-contain absolute left-16 top-20"
+          height={200}
+          className="hidden lg:block object-contain absolute left-16 top-20"
         />
+
         <Image
-          src="/FirebirdLanding.png" // Ruta correcta a la imagen en public
+          src="/FirebirdLanding.png"
           alt="Firebird"
           width={250}
-          height={200} // Ajusta según la proporción real
-          className="object-contain absolute right-20 top-1/2 -translate-y-1/2"
+          height={200}
+          className="hidden lg:block object-contain absolute right-20 top-1/2 -translate-y-1/2"
         />
       </div>
 
-      {/* Párrafo centrado dentro del rectángulo negro, con ajuste para bajarlo un poco */}
       <div
         className="absolute inset-0 flex items-center justify-center z-10 px-4"
         style={{ paddingTop: "15px" }}

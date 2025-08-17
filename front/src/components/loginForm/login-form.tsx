@@ -24,28 +24,27 @@ const loginSchema = yup.object({
 const LoginForm = () => {
   const { saveUserData } = useAuthContext();
   const router = useRouter();
-  const [formData, setFormData] = React.useState({
-    email: "",
-    password: "",
-  });
+
+  const [formData, setFormData] = React.useState({ email: "", password: "" });
   const [errors, setErrors] = React.useState<Record<string, string>>({});
+  const [globalError, setGlobalError] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
   const [showPassword, setShowPassword] = React.useState(false);
 
   const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [id]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [id]: value }));
+    // Limpia el error global al modificar cualquier campo
+    if (globalError) setGlobalError(null);
   };
 
   const handleShowPassword = () => setShowPassword((prev) => !prev);
 
-  const handleValidation = async () => {
+  const handleValidation = async (): Promise<boolean> => {
     try {
       await loginSchema.validate(formData, { abortEarly: false });
       setErrors({});
+      return true;
     } catch (error) {
       if (error instanceof yup.ValidationError) {
         const newErrors: Record<string, string> = {};
@@ -54,45 +53,68 @@ const LoginForm = () => {
         });
         setErrors(newErrors);
       }
+      return false;
     }
   };
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    await handleValidation();
+    const isValid = await handleValidation();
+    if (!isValid) return;
+
+    setLoading(true);
+    setGlobalError(null);
 
     try {
-      setLoading(true);
       const res = await postLogin(formData);
+      // Ajusta estas lecturas según cómo responda tu backend
+      const status = (res as any)?.status;
+      const hasError = res?.errors || !res?.data;
 
-      if (res?.errors || !res?.data) {
-        return toast.error("Ocurrió un error al iniciar sesión");
+      if (hasError) {
+        // Si el backend te da status 401 o un mensaje claro:
+        const msg =
+          (res as any)?.errors?.message ||
+          (res as any)?.message ||
+          status === 401
+            ? "Correo o contraseña incorrectos"
+            : "No se pudo iniciar sesión. Inténtalo nuevamente.";
+        setGlobalError(msg);
+        return;
       }
 
+      // Éxito
       toast.success("Inicio de sesión exitoso");
-      saveUserData(res.data);
+      saveUserData(res.data!);
       localStorage.setItem("user", JSON.stringify(res.data));
-
-      setTimeout(() => {
-        router.push(routes.home);
-      }, 2000);
-    } catch {
-      toast.error("Ocurrió un error al iniciar sesión");
+      router.push(routes.home);
+    } catch (err: any) {
+      const status = err?.response?.status;
+      setGlobalError(
+        status === 401
+          ? "Correo o contraseña incorrectos"
+          : "Ocurrió un error al iniciar sesión. Inténtalo de nuevo."
+      );
     } finally {
-      setTimeout(() => setLoading(false), 2000);
+      setLoading(false);
     }
   };
 
   return (
-    <div
-      className={`w-full max-w-md px-6 py-6 bg-black rounded-md shadow-md sm:px-8 sm:py-8 `}
-    >
+    <div className="w-full max-w-md px-6 py-6 bg-black rounded-md shadow-md sm:px-8 sm:py-8">
       <h1 className="text-center text-3xl font-graduate mb-1 text-white">
         C.H.I
       </h1>
-      <p className="text-center text-sm text-gray-300 mb-6 uppercase tracking-wide">
+      <p className="text-center text-sm text-gray-300 mb-4 uppercase tracking-wide">
         Iniciar sesión
       </p>
+
+      {/* Error global visible arriba del formulario */}
+      {globalError && (
+        <div className="mb-4 rounded-sm border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700 text-center">
+          {globalError}
+        </div>
+      )}
 
       <form onSubmit={onSubmit} className="space-y-4 text-sm">
         <div>
@@ -142,7 +164,7 @@ const LoginForm = () => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-white text-black py-2 rounded-sm mt-4 hover:bg-gray-200 transition"
+          className="w-full bg-white text-black py-2 rounded-sm mt-4 hover:bg-gray-200 transition disabled:opacity-60"
         >
           {loading ? "Cargando..." : "Iniciar sesión"}
         </button>

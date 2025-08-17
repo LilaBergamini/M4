@@ -15,7 +15,7 @@ export const getProducts = async (
       ? `/products/category/${categoryId}`
       : `/products`;
 
-    const res = await axiosApiBack.get(endpoint);
+    const res = await axiosApiBack.get(endpoint); 
 
     if (!res.data || !Array.isArray(res.data)) {
       console.warn("Invalid products data format", res.data);

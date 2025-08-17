@@ -6,10 +6,11 @@ import Link from "next/link";
 import { useAuthContext } from "@/context/authContext";
 import { IoCartOutline, IoLogOutOutline } from "react-icons/io5";
 import { PiUserCircleDuotone } from "react-icons/pi";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 export const AuthNavbar = () => {
   const { isAuth, resetUserData, user } = useAuthContext();
   const pathname = usePathname();
+  const router = useRouter();
 
   const showLogin = pathname === "/login";
   const showRegister = pathname === "/register";
@@ -17,9 +18,9 @@ export const AuthNavbar = () => {
   const logout = () => {
     resetUserData();
     if (pathname === routes.home) {
-      location.href = routes.login;
+      router.replace(routes.login);
     } else {
-      location.assign(routes.home);
+      router.replace(routes.home);
     }
   };
 

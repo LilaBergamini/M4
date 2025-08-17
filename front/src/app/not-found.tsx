@@ -11,7 +11,10 @@ const NotFound = () => {
         <div className="absolute top-12 bottom-10 left-0 right-0 flex justify-center z-0">
           <div className="bg-[#ededed] w-full max-w-screen-xl my-2 mx-4 rounded-md" />
         </div>
-        <h1>NOT FOUND</h1>
+        <div className="relative  flex flex-col items-center justify-center min-h-screen text-center">
+          <h1 className="  text-8xl font-bold">404</h1>
+          <p className="text-6xl font-bold">Not Found!</p>
+        </div>
       </main>
       <Footer />
     </div>

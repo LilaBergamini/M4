@@ -38,7 +38,6 @@ export const postLogin = async (
 ): Promise<LoginServiceResponse> => {
   try {
     const res = await axiosApiBack.post("/users/login", data);
-
     if (!res.data) {
       console.warn("Invalid post Login data format", res.data);
       return {

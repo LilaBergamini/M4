@@ -24,7 +24,7 @@ const Navbar = () => {
         </Link>
 
         {/* Links - Desktop */}
-        <ul className="hidden md:flex justify-center flex-wrap gap-x-6 gap-y-2 text-sm tracking-wide font-light uppercase font-sans">
+        <ul className="hidden md:flex justify-center flex-nowrap gap-x-6 gap-y-2 text-sm tracking-wide font-light uppercase font-sans">
           {navLinks.map((n, i) => (
             <li key={i}>
               <Link href={n.href} className="hover:text-gray-300 transition">

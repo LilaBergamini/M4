@@ -2,6 +2,10 @@ import { AuthProvider } from "@/context/authContext";
 import "../styles/globals.css";
 import { CartProvider } from "@/context/cartContext";
 
+export const metadata = {
+  title: "Custom Hangar Instruments",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
