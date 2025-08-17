@@ -53,8 +53,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   // Agregar producto al carrito (si no existe)
   const addToCart = (product: IProduct) => {
     setCart((prev) => {
-      const exists = prev.some((p) => p.id === product.id);
-      return exists ? prev : [...prev, product];
+      return [...prev, product];
     });
   };
 
