@@ -23,10 +23,11 @@ export interface IProduct {
   category: ICategory;
 }
 
-enum eRole {
+export enum eRole {
   ADMIN = "admin",
   USER = "user",
 }
+
 export interface IUser {
   id: number;
   name: string;

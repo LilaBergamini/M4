@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useCartContext } from "@/context/cartContext";
 import { useAuthContext } from "@/context/authContext";
 import { createOrder } from "@/services/orders";
+import { IProduct } from "@/types";
 
 const CartView = () => {
   const { user, token } = useAuthContext();
@@ -12,7 +13,7 @@ const CartView = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const handlePurchase = async (userId, cart) => {
+  const handlePurchase = async (userId: string, cart: IProduct[]) => {
     try {
       setLoading(true);
 
@@ -25,8 +26,11 @@ const CartView = () => {
 
       const order = await createOrder({ userId, products: productIds }, token);
 
+      user?.orders.push(order);
+
       console.log("Orden creada exitosamente:", order);
       setSuccess(true);
+
       setTimeout(() => {
         setSuccess(false);
       }, 3000);

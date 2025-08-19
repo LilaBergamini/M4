@@ -60,7 +60,7 @@ const ProfileView = ({ user }: ProfileViewProps) => {
           </p>
         </div>
 
-        {/* Órdenes del usuario */}
+        {/* //Ordenes  */}
         <section className="mt-8">
           <h2 className="text-lg font-semibold text-gray-800 mb-4 text-center">
             Órdenes realizadas

@@ -2,6 +2,7 @@
 import { IOrder, IUser } from "@/types";
 import { createContext, useContext, useState, useEffect, JSX } from "react";
 import { LoginResponse } from "@/services/types";
+import Cookies from "js-cookie"; // <-- NUEVO
 
 type AuthContextType = {
   isAuth: boolean | null;
@@ -19,6 +20,7 @@ type StoredAuthData = {
 };
 
 const AUTH_KEY = "authdata";
+const TOKEN_COOKIE = "token"; // <-- NUEVO
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -36,6 +38,15 @@ export const AuthProvider = ({
     setUser(data.user);
     setToken(data.token);
     setIsAuth(true);
+
+    // --- ADICIÓN PARA MIDDLEWARE (cookie legible en server) ---
+    Cookies.set(TOKEN_COOKIE, data.token, {
+      secure: true,
+      sameSite: "strict",
+      // expires: 7, // opcional
+    });
+    // -----------------------------------------------------------
+
     localStorage.setItem(AUTH_KEY, JSON.stringify({ ...data, isAuth: true }));
   };
 
@@ -43,6 +54,11 @@ export const AuthProvider = ({
     setUser(null);
     setToken(null);
     setIsAuth(false);
+
+    // --- ADICIÓN PARA MIDDLEWARE (eliminar cookie al logout) ---
+    Cookies.remove(TOKEN_COOKIE);
+    // -----------------------------------------------------------
+
     localStorage.removeItem(AUTH_KEY);
   };
 
@@ -84,7 +100,6 @@ export const AuthProvider = ({
     setIsLoading(false);
   }, []);
 
-  // Mostramos loader mientras se verifica sesión
   if (isLoading) {
     return (
       <div className="w-full h-screen flex items-center justify-center text-gray-600">
@@ -109,7 +124,6 @@ export const AuthProvider = ({
   );
 };
 
-// Custom Hook
 export const useAuthContext = () => {
   const context = useContext(AuthContext);
 
